@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description"
+    content="Life Audit - Track your personal growth across Health, Wealth, Responsibility, and Personal Growth">
+  <meta name="theme-color" content="#fbfdf9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <title>Life Audit</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="icon.png">
+</head>
+
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <h1>Life Audit</h1>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+        <span class="theme-icon">☀️</span>
+      </button>
+    </header>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <div class="nav-chip active" data-section="audits">Audits</div>
+      <div class="nav-chip" data-section="goals">Goals</div>
+      <div class="nav-chip" data-section="tasks">Tasks</div>
+      <div class="nav-chip" data-section="habits">Habits</div>
+      <div class="nav-chip" data-section="settings">Settings</div>
+    </nav>
+
+    <!-- Category Tabs -->
+    <div class="category-tabs">
+      <button class="category-tab active" data-category="all">All Categories</button>
+      <button class="category-tab" data-category="health">Health</button>
+      <button class="category-tab" data-category="wealth">Wealth</button>
+      <button class="category-tab" data-category="responsibility">Responsibility</button>
+      <button class="category-tab" data-category="personal-growth">Growth</button>
+    </div>
+
+    <!-- Audits Section -->
+    <section id="audits-section" class="section active">
+      <div class="section-header">
+        <h2>Audits</h2>
+      </div>
+      <div id="audits-container" class="card-grid">
+        <!-- Audits will be rendered here -->
+      </div>
+    </section>
+
+    <!-- Goals Section -->
+    <section id="goals-section" class="section">
+      <div class="section-header">
+        <h2>Goals</h2>
+      </div>
+      <div id="goals-container" class="card-grid">
+        <!-- Goals will be rendered here -->
+      </div>
+    </section>
+
+    <!-- Tasks Section -->
+    <section id="tasks-section" class="section">
+      <div class="section-header">
+        <h2>Tasks</h2>
+      </div>
+      <div id="tasks-container" class="card-grid">
+        <!-- Tasks will be rendered here -->
+      </div>
+    </section>
+
+    <!-- Habits Section -->
+    <section id="habits-section" class="section">
+      <div class="section-header">
+        <h2>Habits</h2>
+      </div>
+      <div id="habits-container" class="card-grid">
+        <!-- Habits will be rendered here -->
+      </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section id="settings-section" class="section">
+      <div class="section-header">
+        <h2>Settings</h2>
+      </div>
+
+      <div class="card">
+        <h3>Data Management</h3>
+        <p>Your data is stored locally on this device.</p>
+
+        <div class="card-actions" style="flex-direction: column;">
+          <button class="btn btn-secondary" id="export-data-btn">
+            <span>📥 Export Data (JSON)</span>
+          </button>
+          <button class="btn btn-secondary" id="import-data-btn">
+            <span>📤 Import Data (JSON)</span>
+          </button>
+          <input type="file" id="import-file-input" accept=".json" class="hidden">
+        </div>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3>About</h3>
+        <p>Life Audit App v1.1</p>
+        <p>A simple offline tool for personal growth.</p>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Action Button -->
+  <button class="fab" id="fab-btn" title="Quick Add">➕</button>
+
+  <!-- Bottom Navigation (Mobile) -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-item active" data-section="audits">
+      <span class="nav-icon">📝</span>
+      <span>Audits</span>
+    </div>
+    <div class="bottom-nav-item" data-section="goals">
+      <span class="nav-icon">🎯</span>
+      <span>Goals</span>
+    </div>
+    <div class="bottom-nav-item" data-section="tasks">
+      <span class="nav-icon">✅</span>
+      <span>Tasks</span>
+    </div>
+    <div class="bottom-nav-item" data-section="habits">
+      <span class="nav-icon">🔄</span>
+      <span>Habits</span>
+    </div>
+    <div class="bottom-nav-item" data-section="settings">
+      <span class="nav-icon">⚙️</span>
+      <span>Settings</span>
+    </div>
+  </nav>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-container"></div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+
+  <!-- Register Service Worker -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js');
+      });
+    }
+  </script>
+</body>
+
+</html>

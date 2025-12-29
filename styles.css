@@ -1,0 +1,896 @@
+/* ==========================================
+   LIFE AUDIT APP - MATERIAL DESIGN SYSTEM
+   ========================================== */
+
+/* ==========================================
+   THEME VARIABLES (Material 3)
+   ========================================== */
+:root {
+  /* Light Theme (Default) */
+  --md-sys-color-primary: #006c4c;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #89f8c7;
+  --md-sys-color-on-primary-container: #002114;
+
+  --md-sys-color-secondary: #4c6358;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #cee9da;
+  --md-sys-color-on-secondary-container: #092017;
+
+  --md-sys-color-tertiary: #3f6374;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #c2e8fd;
+  --md-sys-color-on-tertiary-container: #001f2a;
+
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+
+  --md-sys-color-background: #fbfdf9;
+  --md-sys-color-on-background: #191c1a;
+
+  --md-sys-color-surface: #fbfdf9;
+  --md-sys-color-on-surface: #191c1a;
+  --md-sys-color-surface-variant: #dbe5de;
+  --md-sys-color-on-surface-variant: #404944;
+
+  --md-sys-color-outline: #707974;
+  --md-sys-color-outline-variant: #bfc9c2;
+
+  --md-sys-elevation-1: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --md-sys-elevation-2: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --md-sys-elevation-3: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+  /* Category Colors (Light) */
+  --category-health: #006c4c;
+  --category-health-container: #89f8c7;
+  --category-health-on-container: #002114;
+
+  --category-wealth: #825500;
+  --category-wealth-container: #ffddb3;
+  --category-wealth-on-container: #291800;
+
+  --category-responsibility: #0061a4;
+  --category-responsibility-container: #d1e4ff;
+  --category-responsibility-on-container: #001d36;
+
+  --category-growth: #6e4ea1;
+  --category-growth-container: #ecdcff;
+  --category-growth-on-container: #290055;
+
+  /* Common */
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 16px;
+  --border-radius-xl: 28px;
+}
+
+/* Dark Theme */
+[data-theme="dark"] {
+  --md-sys-color-primary: #6ddbac;
+  --md-sys-color-on-primary: #003825;
+  --md-sys-color-primary-container: #005138;
+  --md-sys-color-on-primary-container: #89f8c7;
+
+  --md-sys-color-secondary: #b3ccbe;
+  --md-sys-color-on-secondary: #1e352b;
+  --md-sys-color-secondary-container: #344c41;
+  --md-sys-color-on-secondary-container: #cee9da;
+
+  --md-sys-color-tertiary: #a6cce0;
+  --md-sys-color-on-tertiary: #0b3544;
+  --md-sys-color-tertiary-container: #274b5b;
+  --md-sys-color-on-tertiary-container: #c2e8fd;
+
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+
+  --md-sys-color-background: #191c1a;
+  --md-sys-color-on-background: #e1e3df;
+
+  --md-sys-color-surface: #191c1a;
+  --md-sys-color-on-surface: #e1e3df;
+  --md-sys-color-surface-variant: #404944;
+  --md-sys-color-on-surface-variant: #bfc9c2;
+
+  --md-sys-color-outline: #89938d;
+  --md-sys-color-outline-variant: #404944;
+
+  /* Category Colors (Dark) */
+  --category-health: #6ddbac;
+  --category-health-container: #005138;
+  --category-health-on-container: #89f8c7;
+
+  --category-wealth: #ffb951;
+  --category-wealth-container: #633f00;
+  --category-wealth-on-container: #ffddb3;
+
+  --category-responsibility: #9ecaff;
+  --category-responsibility-container: #00497d;
+  --category-responsibility-on-container: #d1e4ff;
+
+  --category-growth: #d4bbff;
+  --category-growth-container: #563687;
+  --category-growth-on-container: #ecdcff;
+}
+
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-background);
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin-bottom: 1rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ==========================================
+   LAYOUT
+   ========================================== */
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  padding-bottom: 80px;
+  /* Space for bottom nav/FAB */
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  margin-bottom: 16px;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--md-sys-color-surface-variant);
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+/* Tab Bar for Categories */
+.category-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 8px;
+  padding: 4px;
+  margin-bottom: 24px;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.category-tab {
+  padding: 12px 16px;
+  border: none;
+  background: none;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.category-tab:hover {
+  color: var(--md-sys-color-on-surface);
+}
+
+.category-tab.active {
+  color: var(--md-sys-color-primary);
+}
+
+.category-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: var(--md-sys-color-primary);
+  border-radius: 3px 3px 0 0;
+}
+
+/* Primary Sections Navigation (Desktop) */
+.desktop-nav {
+  display: none;
+  /* Hidden on mobile by default */
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .nav-chip {
+    padding: 8px 16px;
+    border-radius: var(--border-radius-sm);
+    background-color: var(--md-sys-color-surface-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .nav-chip.active {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
+/* Bottom Nav (Mobile) */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: var(--md-sys-color-surface);
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 0;
+  z-index: 1000;
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  padding: 4px 12px;
+  width: 64px;
+}
+
+.bottom-nav-item.active {
+  color: var(--md-sys-color-on-surface);
+}
+
+.bottom-nav-item.active .nav-icon {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  margin-bottom: 4px;
+  padding: 4px 16px;
+  border-radius: 16px;
+  transition: background-color 0.2s;
+}
+
+@media (min-width: 768px) {
+  .bottom-nav {
+    display: none;
+  }
+}
+
+/* ==========================================
+   CARDS & CONTENT
+   ========================================== */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+  animation: fadeUp 0.3s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 640px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+}
+
+.card {
+  background-color: var(--md-sys-color-surface);
+  border-radius: var(--border-radius-md);
+  padding: 16px;
+  box-shadow: var(--md-sys-elevation-1);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-2px);
+}
+
+/* Colored styling based on category */
+.card.health {
+  border-left: 4px solid var(--category-health);
+}
+
+.card.wealth {
+  border-left: 4px solid var(--category-wealth);
+}
+
+.card.responsibility {
+  border-left: 4px solid var(--category-responsibility);
+}
+
+.card.personal-growth {
+  border-left: 4px solid var(--category-growth);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--md-sys-color-on-surface);
+}
+
+.card-body {
+  flex: 1;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.card-footer {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* Badges */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.badge.health {
+  background: var(--category-health-container);
+  color: var(--category-health-on-container);
+}
+
+.badge.wealth {
+  background: var(--category-wealth-container);
+  color: var(--category-wealth-on-container);
+}
+
+.badge.responsibility {
+  background: var(--category-responsibility-container);
+  color: var(--category-responsibility-on-container);
+}
+
+.badge.personal-growth {
+  background: var(--category-growth-container);
+  color: var(--category-growth-on-container);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border-radius: 100px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.btn-primary:hover {
+  box-shadow: var(--md-sys-elevation-1);
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--md-sys-color-secondary-container);
+  border-color: transparent;
+  color: var(--md-sys-color-on-secondary-container);
+}
+
+.btn-icon {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon:hover {
+  background-color: var(--md-sys-color-surface-variant);
+  color: var(--md-sys-color-on-surface);
+}
+
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.btn-danger {
+  color: var(--md-sys-color-error);
+}
+
+.btn-danger:hover {
+  background-color: var(--md-sys-color-error-container);
+}
+
+/* FAB */
+.fab {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border: none;
+  box-shadow: var(--md-sys-elevation-3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+  z-index: 900;
+}
+
+.fab:hover {
+  transform: translateY(-2px);
+}
+
+@media (min-width: 768px) {
+  .fab {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
+/* ==========================================
+   FORMS & INPUTS
+   ========================================== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--md-sys-color-on-surface);
+  font-weight: 500;
+}
+
+.form-input,
+.form-textarea,
+.form-select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: 4px;
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+  outline: none;
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+  padding: 11px 15px;
+  /* Adjust for border width */
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-hint {
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 4px;
+}
+
+/* ==========================================
+   MODALS
+   ========================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 16px;
+}
+
+.modal {
+  background-color: var(--md-sys-color-surface);
+  border-radius: var(--border-radius-xl);
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--md-sys-elevation-3);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-body {
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 16px 24px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ==========================================
+   UTILITY & MISC
+   ========================================== */
+.hidden {
+  display: none !important;
+}
+
+/* Habit Calendar */
+.habit-calendar {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 12px;
+}
+
+.calendar-day {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  font-size: 0.75rem;
+  cursor: pointer;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.calendar-day.completed {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.calendar-day.today {
+  border-color: var(--md-sys-color-primary);
+  border-width: 2px;
+  font-weight: bold;
+}
+
+/* Progress Bar */
+.progress-bar {
+  height: 4px;
+  background-color: var(--md-sys-color-surface-variant);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--md-sys-color-primary);
+  transition: width 0.3s;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+/* Toast */
+.toast-container {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .toast-container {
+    bottom: 32px;
+    left: 32px;
+    transform: none;
+  }
+}
+
+.toast {
+  background-color: var(--md-sys-color-get-inverse-surface, #313033);
+  color: var(--md-sys-color-inverse-on-surface, #f4f0f4);
+  padding: 12px 24px;
+  border-radius: 4px;
+  box-shadow: var(--md-sys-elevation-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  gap: 16px;
+}
+
+/* ==========================================
+   AUDIT SPECIFIC STYLES
+   ========================================== */
+
+/* Multi-section Audit Card */
+.audit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.audit-section {
+  padding: 12px;
+  background-color: var(--md-sys-color-surface-variant);
+  border-radius: var(--border-radius-sm);
+  border-left: 4px solid transparent;
+}
+
+.audit-section.health {
+  border-color: var(--category-health);
+}
+
+.audit-section.wealth {
+  border-color: var(--category-wealth);
+}
+
+.audit-section.responsibility {
+  border-color: var(--category-responsibility);
+}
+
+.audit-section.personal-growth {
+  border-color: var(--category-growth);
+}
+
+.audit-section-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  opacity: 0.8;
+  color: var(--md-sys-color-on-surface);
+}
+
+/* Modal Tabs (for Audit Creation) */
+.modal-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  margin-bottom: 16px;
+  overflow-x: auto;
+}
+
+.modal-tab {
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+  white-space: nowrap;
+}
+
+.modal-tab.active {
+  color: var(--md-sys-color-primary);
+  border-color: var(--md-sys-color-primary);
+}
+
+.modal-tab-content {
+  display: none;
+}
+
+.modal-tab-content.active {
+  display: block;
+  animation: fadeIn 0.2s;
+}
+
+/* Audit Header Meta */
+.audit-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: 0.9rem;
+}
+
+/* Linked Items List (In Modals) */
+.linked-items-section {
+  margin-top: 24px;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+  padding-top: 16px;
+}
+
+.linked-items-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.linked-items-header h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--md-sys-color-on-surface);
+  margin: 0;
+}
+
+.linked-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--md-sys-color-surface-variant);
+  border-radius: var(--border-radius-sm);
+  margin-bottom: 8px;
+}
+
+.linked-item.completed {
+  opacity: 0.6;
+}
+
+.linked-item-content {
+  flex: 1;
+}
+
+.linked-item-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+}
+
+.linked-item-meta {
+  font-size: 0.75rem;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.linked-items-actions {
+  display: flex;
+  gap: 8px;
+}
